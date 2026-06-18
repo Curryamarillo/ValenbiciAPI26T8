@@ -18,10 +18,14 @@ public class ConexionBDD {
                 "123456789")) {
 
             Statement stmt = con.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT 'Conexion exitosa a AWS RDS!' AS mensaje");
+            ResultSet rs = stmt.executeQuery("SELECT * FROM maestrojedi");
 
             while (rs.next()) {
-                System.out.println(rs.getString("mensaje"));
+                System.out.println(
+                    rs.getString("idmaestro") + " | " +
+                    rs.getString("nombre")    + " | " +
+                    rs.getString("alias")
+                );
             }
 
         } catch (Exception e) {
